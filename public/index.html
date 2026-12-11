@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>星火体育馆 · 离线检票观众主屏</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">闸</div>
+          <div>
+            <h1>星火体育馆 · 离线入场核验</h1>
+            <p id="systemStatus">正在连接本机离线核验服务…</p>
+          </div>
+        </div>
+        <nav class="nav" aria-label="终端导航">
+          <button type="button" class="nav-btn active" data-route="screen">观众主屏</button>
+          <button type="button" class="nav-btn" data-route="desk">入场放行台</button>
+          <button type="button" class="nav-btn ops-entry" data-route="ops">运维排查</button>
+        </nav>
+      </header>
+
+      <main id="view" aria-live="polite"></main>
+
+      <footer class="footer">
+        本机离线核验 · Ed25519 签名 · 最新作废批次清单 · 观众屏不展示私钥片段、源码路径或错误堆栈
+      </footer>
+    </div>
+
+    <!-- 观众主屏只加载入口脚本；放行台与运维排查组件均在点击对应入口后按需动态加载。 -->
+    <script type="module" src="/audience.js"></script>
+  </body>
+</html>
